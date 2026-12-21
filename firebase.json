@@ -1,1 +1,10 @@
-{ "firestore": { "rules": "firestore.rules" }, "emulators": { "firestore": { "port": 8181 }, "auth": { "port": 9099 }, "ui": { "enabled": false } } }
+{
+  "firestore": { "rules": "firestore.rules" },
+  "functions": { "source": "functions" },
+  "emulators": {
+    "firestore": { "port": 8181 },
+    "auth": { "port": 9099 },
+    "functions": { "port": 5001 },
+    "ui": { "enabled": false }
+  }
+}

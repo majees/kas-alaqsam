@@ -28,7 +28,7 @@
 
 ## الخطوات التالية
 - [ ] إرسال ملف `firestore.rules` ومستودع المصدر للتحقق من النقاط 1 إلى 3.
-- [ ] نقل حساب الدرجات إلى Cloud Function (النقاط 1 و6 و7 و8).
+- [x] نقل حساب الدرجات إلى Cloud Function (النقاط 1 و6 و7 و8).
 - [ ] إعادة بناء المشروع كمستودع مصدر (النقاط 9 إلى 15).
 
 ## نتائج اختبار القواعد (`tests/rules/rules.test.mjs`)
@@ -59,3 +59,21 @@ npx firebase emulators:exec --project demo-kas --only firestore "node --test tes
 npx firebase emulators:exec --project demo-kas --only firestore,auth "node --test tests/rules/rules.test.mjs"
 npx firebase emulators:exec --project demo-kas --only firestore,auth "node tests/rules/viewer-flow.mjs"
 ```
+
+## الدرجات من الخادم (تغيير مُطبَّق)
+
+- `functions/index.js`: يحسب الدرجة عند التسليم (`scoreOnSubmit`)، ويحسب المحاولات المنتهية دون تسليم كل 5 دقائق (`scoreExpired`). يكتب الدرجة ونقاط القسم في معاملة واحدة، ولا يكتبها مرتين.
+- `app.js`: أُزيل استدعاء `Sm` من التسليم ومن المزامنة، فلم يعد المتصفح يكتب الدرجة. تبقى حالة "لم تُحتسب الدرجة بعد" ظاهرة إلى أن تكتبها الدالة.
+- `firestore.rules`: لم يعد الجهاز يكتب `score` ولا نقاط القسم، والكتابة للمدير فقط في `depts`.
+
+**ترتيب النشر مهم:** انشر الدالات أولًا، ثم القواعد، ثم التطبيق. نشر التطبيق قبل الدالات يترك الدرجات فارغة. تحتاج الدالات إلى خطة Blaze.
+
+تشغيل الاختبارات:
+
+```bash
+npx firebase emulators:exec --project demo-kas --only firestore,auth "node --test tests/rules/rules.test.mjs"
+npx firebase emulators:exec --project demo-kas --only firestore,auth "node tests/rules/viewer-flow.mjs"
+npx firebase emulators:exec --project demo-kas --only firestore,functions "node --test tests/functions/scoring.test.mjs"
+```
+
+النتائج: القواعد 14 من 14، تدفق الاطلاع ناجح، الدرجات 3 من 3.

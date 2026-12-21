@@ -29,12 +29,6 @@ service cloud.firestore {
       let timer = a.start + duration.value(minutes, 'm');
       return (minutes == 0 || timer > close) ? close : timer;
     }
-    function pt(a, k, i) { return a[i] == k[i] ? 1 : 0; }
-    function total(a, k) {
-      return pt(a, k, 0) + pt(a, k, 1) + pt(a, k, 2) + pt(a, k, 3) + pt(a, k, 4)
-           + pt(a, k, 5) + pt(a, k, 6) + pt(a, k, 7) + pt(a, k, 8) + pt(a, k, 9)
-           + pt(a, k, 10) + pt(a, k, 11) + pt(a, k, 12) + pt(a, k, 13) + pt(a, k, 14);
-    }
     function stillOpen(a) {
       return !('sub' in a) && request.time <= deadline(a) + grace();
     }
@@ -45,18 +39,6 @@ service cloud.firestore {
         && request.time <= deadline(resource.data) + grace()
         && (!('sub' in request.resource.data) || request.resource.data.sub == request.time);
     }
-    // لا تُقبل إلا الدرجة المطابقة لمفتاح الإجابة، ومعها نقاط القسم في العملية نفسها
-    function scoring(id) {
-      return request.resource.data.diff(resource.data).affectedKeys().hasOnly(['score'])
-        && ('sub' in resource.data || request.time > deadline(resource.data) + grace())
-        && request.resource.data.score == total(resource.data.ans, get(/databases/$(db)/documents/keys/$(resource.data.aid)).data.k)
-        && getAfter(/databases/$(db)/documents/depts/$(resource.data.did)).data.last == id;
-    }
-    function unscored(a, did) {
-      return a.tid == myTid() && a.did == did && !('score' in a);
-    }
-
-    // أول حساب يُنشأ يصبح المدير، ثم يُغلق هذا الباب نهائيًا
     match /config/owner {
       allow get: if true;
       allow create: if signedIn()
@@ -137,20 +119,17 @@ service cloud.firestore {
         && plan(myTid()).slots[request.resource.data.aid].get('x', false) == false
         && request.time >= plan(myTid()).slots[request.resource.data.aid].o
         && request.time < plan(myTid()).slots[request.resource.data.aid].c;
+      // الدرجة يكتبها الخادم فقط (Cloud Function)، ولا يكتب الجهاز إلا الإجابات
       allow update: if admin() || (hasDevice()
         && resource.data.tid == myTid()
         && !('score' in resource.data)
-        && (answering() || scoring(id)));
+        && answering());
     }
 
     match /depts/{did} {
       allow read: if staff() || hasDevice();
       allow create, delete: if admin();
-      allow update: if admin() || (hasDevice()
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['points', 'last'])
-        && unscored(att(request.resource.data.last), did)
-        && request.resource.data.points == resource.data.points
-           + getAfter(/databases/$(db)/documents/attempts/$(request.resource.data.last)).data.score);
+      allow update: if admin();
     }
   }
 }

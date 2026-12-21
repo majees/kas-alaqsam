@@ -110,38 +110,20 @@ test('article: readable during open attempt only', async () => {
   await assertFails(getDoc(doc(student(), 'articles', A)));
 });
 
-test('scoring: correct total accepted with dept points in same batch', async () => {
+test('scoring: a device cannot write a score, even a correct one', async () => {
   await activate();
   await startAttempt();
   const db = student();
   await updateDoc(doc(db, 'attempts', ATT), { ans: ANS_OK, sub: serverTimestamp() });
-  const b = writeBatch(db);
-  b.update(doc(db, 'attempts', ATT), { score: 15 });
-  b.update(doc(db, 'depts', 'D1'), { points: increment(15), last: ATT });
-  await assertSucceeds(b.commit());
-});
-
-test('scoring: a wrong total is refused', async () => {
-  await activate();
-  await startAttempt();
-  const db = student();
-  await updateDoc(doc(db, 'attempts', ATT), { ans: ANS_OK, sub: serverTimestamp() });
-  const b = writeBatch(db);
-  b.update(doc(db, 'attempts', ATT), { score: 14 });
-  b.update(doc(db, 'depts', 'D1'), { points: increment(14), last: ATT });
-  await assertFails(b.commit());
-});
-
-test('scoring: a score cannot be overwritten once set', async () => {
-  await activate();
-  await startAttempt();
-  const db = student();
-  await updateDoc(doc(db, 'attempts', ATT), { ans: ANS_OK, sub: serverTimestamp() });
-  const b = writeBatch(db);
-  b.update(doc(db, 'attempts', ATT), { score: 15 });
-  b.update(doc(db, 'depts', 'D1'), { points: increment(15), last: ATT });
-  await b.commit();
   await assertFails(updateDoc(doc(db, 'attempts', ATT), { score: 15 }));
+});
+
+test('scoring: a device cannot add dept points', async () => {
+  await activate();
+  await startAttempt();
+  const db = student();
+  await updateDoc(doc(db, 'attempts', ATT), { ans: ANS_OK, sub: serverTimestamp() });
+  await assertFails(updateDoc(doc(db, 'depts', 'D1'), { points: 15, last: ATT }));
 });
 
 test('answers: locked after submission', async () => {
