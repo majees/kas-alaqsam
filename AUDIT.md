@@ -49,4 +49,13 @@ npx firebase emulators:exec --project demo-kas --only firestore "node --test tes
 - الدرجة: تُقبل الدرجة الصحيحة مع نقاط القسم في الدفعة نفسها، وتُرفض الخاطئة، ولا تُعدَّل بعد كتابتها.
 - حساب الاطلاع: يقرأ النتائج ولا يكتب.
 
-**خلل مؤكد:** إضافة حساب اطلاع من الواجهة مرفوضة من القواعد، لأن المستخدم الجديد يكتب `admins/{uid}` وهو ليس مديرًا بعد. الاختبار `KNOWN BUG` يتحقق من هذا الرفض. الإصلاح يحتاج Cloud Function أو مستند دعوة، وهو خارج نطاق القواعد وحدها.
+**تصحيح:** كنت قد ذكرت خللًا في إضافة حساب الاطلاع، وكان استنتاجي خاطئًا. الاختبار السابق كان يحاكي تسلسلًا لا يقوم به التطبيق. التطبيق ينشئ الحساب عبر تطبيق Firebase ثانوي (`maker`)، ثم يكتب المدير `admins/{uid}` بجلسته هو، فتسمح القواعد بذلك. تحقق من هذا التسلسل بـ `tests/rules/viewer-flow.mjs` على محاكي Auth وFirestore معًا، والنتيجة: الحساب يُنشأ، وجلسة المدير تبقى فعّالة.
+
+لا يوجد إصلاح مطلوب في التطبيق لهذا البند.
+
+تشغيل الاختبارات كاملة من جذر المستودع:
+
+```bash
+npx firebase emulators:exec --project demo-kas --only firestore,auth "node --test tests/rules/rules.test.mjs"
+npx firebase emulators:exec --project demo-kas --only firestore,auth "node tests/rules/viewer-flow.mjs"
+```

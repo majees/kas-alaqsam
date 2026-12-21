@@ -173,10 +173,8 @@ test('viewer: can read results but not write', async () => {
   await assertFails(setDoc(doc(viewerDb(), 'config/main'), { limit: 0 }));
 });
 
-// Known issue in the app: DD creates the new user while signed in as that
-// user, so the admins/{uid} write comes from a non-admin and must be refused.
-test('KNOWN BUG: app viewer creation is refused by the rules', async () => {
-  // a freshly created user writes its own admins doc while not yet an admin
-  const newUser = dbOf('newview', { firebase: { sign_in_provider: 'password' } });
-  await assertFails(setDoc(doc(newUser, 'admins/newview'), { role: 'viewer', email: 'n@x.com' }));
+// The app creates the viewer's account on its own secondary app ("maker") and
+// the admin's Firestore writes admins/{uid}. That exact flow is in viewer-flow.mjs.
+test('viewer doc written by admin for a new uid is allowed', async () => {
+  await assertSucceeds(setDoc(doc(adminDb(), 'admins/newview'), { role: 'viewer', email: 'n@x.com' }));
 });
