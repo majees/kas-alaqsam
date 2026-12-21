@@ -121,6 +121,9 @@ table{border-collapse:collapse;width:100%;font-size:15px}th,td{padding:5px 6px;b
 dialog{border:0;border-radius:22px;padding:0;width:min(94vw,580px);max-height:92vh;color:inherit;background:#fff;box-shadow:0 24px 70px #1e344659}dialog.w{width:min(96vw,860px)}dialog::backdrop{background:#1e344680}
 dialog>form,dialog>div{padding:24px}dialog h2{margin-bottom:12px}.foot{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .dhead{display:flex;align-items:center;gap:14px}.dhead h2{margin:0}
+.trialbox{margin-top:30px;padding:18px;border-radius:18px;background:#f7fbfa;border:1.5px solid #d7ebe7}.trialbox h3{margin-bottom:4px}.trialbox form{margin-top:14px}.trialon{background:#fff;border-radius:14px;padding:12px 14px;margin-top:12px}.trialon .row{margin-top:10px}
+a.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;border-radius:12px;text-decoration:none}
+.note.trialbar{background:#dcefe9}.trialbar .l{background:#fff;color:var(--ink);border-color:#bcd9d4}
 .pw{margin:0 24px 24px;padding:18px;border-radius:18px;background:#f7fbfa;border:1.5px solid #d7ebe7}.pw h3{margin-bottom:6px}.pw .code{font-size:20px!important}
 .qe{border-top:1px solid var(--line);padding-top:14px}.qe.bad{background:var(--coral2);padding:12px;border-radius:12px}.qe .o{display:flex;gap:8px;align-items:center;margin-top:8px}
 .days{display:flex;flex-wrap:wrap;gap:8px}.days label{display:flex;gap:6px;align-items:center;border:1.5px solid var(--line2);border-radius:12px;padding:8px 12px}.days input{margin:0}
