@@ -34,7 +34,8 @@ label{display:block;font-weight:500;font-size:15px}label>input,label>select,labe
 .clouds{position:absolute;inset:0;z-index:-1;pointer-events:none}.clouds svg{position:absolute;display:block;height:auto}.clouds svg:nth-child(1){width:112px;top:96px;right:6%;opacity:.9}.clouds svg:nth-child(2){width:86px;top:150px;left:7%;opacity:.8}.clouds svg:nth-child(3){width:64px;top:70px;left:44%;opacity:.6}
 .grass{position:absolute;inset:auto 0 -1px;width:100%;height:34px;pointer-events:none}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.logo{display:inline-flex;align-items:center;gap:8px}.logo b{font:700 21px "Reem Kufi",Tahoma;color:var(--ink)}
+.logo{display:inline-flex;align-items:center;gap:10px}.logo .lt2{display:flex;flex-direction:column;line-height:1.25}.logo b{font:700 21px "Reem Kufi",Tahoma;color:var(--ink)}.logo small{font-size:12.5px;color:var(--soft)}
+.slogo{display:block;flex:none;border-radius:50%;background:#fff;box-shadow:0 1px 3px #1e344629}.big-logo{position:relative;display:inline-block;margin-bottom:12px}.slogo.big{box-shadow:0 0 0 7px #ffffffb3,var(--sh)}.mini-cup{position:absolute;bottom:-4px;inset-inline-end:-10px;background:#fff;border-radius:50%;padding:7px;box-shadow:var(--sh);display:grid}
 .me-chip{display:inline-flex;align-items:center;gap:10px;background:#ffffffb3;padding:5px 6px 5px 14px;border-radius:18px;box-shadow:0 1px 0 #1e34461a}.me-chip .av{width:40px;height:40px;border-radius:12px}.me-chip b{display:block;font-size:15px;line-height:1.3}.me-chip small{display:block;font-size:13px;color:var(--soft);line-height:1.3}
 .arc{display:block;width:min(100%,600px);margin:4px auto -92px;overflow:visible}
 .arc text{font:600 15px "Readex Pro Variable",Tahoma;fill:var(--ink)}
@@ -125,7 +126,7 @@ dialog>form,dialog>div{padding:24px}dialog h2{margin-bottom:12px}.foot{display:f
 #toast{position:fixed;inset-inline:16px;bottom:20px;margin:auto;width:fit-content;max-width:92vw;background:var(--ink);color:#fff;padding:12px 20px;border-radius:14px;z-index:99;opacity:0;pointer-events:none;transition:opacity .2s}#toast.on{opacity:1}
 #print{display:none}
 .demo{background:var(--ink);color:#fff;font-size:15px;padding:8px 0}.demo .wrap{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center}.demo button{min-height:38px;padding:0 12px;background:#ffffff1c;color:#fff}.demo button.on{background:var(--sun);color:var(--ink);font-weight:600}
-@media(max-width:560px){.tabs{width:100%}.tabs button{padding:0 10px;font-size:14px}.who-a{display:none}.me-chip{padding-inline-end:10px}.me-chip small{display:none}
+@media(max-width:560px){.tabs{width:100%}.tabs button{padding:0 10px;font-size:14px}.who-a{display:none}.logo small{display:none}.logo .slogo{width:40px;height:40px}.me-chip{padding-inline-end:10px}.me-chip small{display:none}
 .rank li{grid-template-columns:30px 40px minmax(0,1fr) auto;padding:10px 6px;gap:3px 9px}.rank .dv .av{width:40px;height:40px}.rank .pc{font-size:18px}.rank li.first .pc{font-size:22px}.rank li.first .nm{font-size:18px}
 .score{font-size:62px}.arc text{font-size:24px}.arc{margin-bottom:-48px}.dots{gap:3px}.dots button{font-size:0;min-height:20px;border-radius:6px}
 .covers{grid-template-columns:repeat(2,1fr);gap:16px 12px}.cover .ct{font-size:16px}.tgrid{grid-template-columns:1fr}section.card{border-radius:18px}}
